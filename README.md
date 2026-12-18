@@ -111,7 +111,7 @@ Server adalah wasit. Client hanya mengirim niat langkah, dan server yang memvali
 
 ## Ringkasan protokol
 
-Satu pesan satu baris, UTF-8, kolom dipisah satu spasi, maksimal 512 karakter.
+Satu pesan satu baris, UTF-8, kolom dipisah satu spasi, maksimal 4096 karakter.
 
 | Arah | Pesan |
 |---|---|

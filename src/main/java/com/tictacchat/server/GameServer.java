@@ -1,6 +1,8 @@
 package com.tictacchat.server;
 
-import com.tictacchat.db.InMemoryUserStore;
+import com.tictacchat.db.Database;
+import com.tictacchat.db.DataAccessException;
+import com.tictacchat.db.UserDao;
 import com.tictacchat.db.UserStore;
 import com.tictacchat.protocol.Protocol;
 
@@ -89,7 +91,18 @@ public class GameServer {
 
     public static void main(String[] args) throws IOException {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : Protocol.DEFAULT_PORT;
-        GameServer server = new GameServer(port, new InMemoryUserStore());
+        String dbFile = args.length > 1 ? args[1] : "tictacchat.db";
+
+        UserStore store;
+        try {
+            store = new UserDao(new Database(dbFile));
+        } catch (DataAccessException e) {
+            System.err.println("Database tidak bisa dibuka: " + e.getMessage());
+            System.exit(1);
+            return;
+        }
+
+        GameServer server = new GameServer(port, store);
         server.start();
         Runtime.getRuntime().addShutdownHook(new Thread(server::stop, "shutdown-hook"));
     }

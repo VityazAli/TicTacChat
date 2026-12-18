@@ -2,9 +2,9 @@
 
 Game tic-tac-toe online dua pemain dengan ruang obrolan, dibangun dengan Java: GUI Swing, komunikasi socket TCP, dan database SQLite. Proyek ini adalah Final Exam mata kuliah Object-Oriented Programming (Team Project, dikerjakan secara individu).
 
-- Penulis: [NAMA, NIM]
-- Mata kuliah: [NAMA MATA KULIAH, KAMPUS, SEMESTER]
-- Repository: [URL GITHUB]
+- Penulis: Vityaz Ali Firdaus
+- Mata kuliah: OOP - C
+- Repository: https://github.com/VityazAli/TicTacChat
 
 ## Fitur
 
@@ -28,7 +28,7 @@ Tidak perlu memasang server database. SQLite berjalan sebagai satu berkas dan dr
 ## Instalasi
 
 ```bash
-git clone [URL GITHUB]
+git clone https://github.com/VityazAli/TicTacChat
 cd TicTacChat
 mvn compile
 ```
@@ -210,6 +210,3 @@ TicTacChat/
     └── laporan
 ```
 
-## Lisensi
-
-[PILIH LISENSI ATAU TULIS "Dibuat untuk keperluan akademik."]

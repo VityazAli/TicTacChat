@@ -13,7 +13,8 @@ public enum ErrorCode {
     NOT_YOUR_TURN(303, "Bukan giliranmu"),
     CELL_OCCUPIED(304, "Sel sudah terisi"),
     OUT_OF_BOUNDS(305, "Posisi di luar papan"),
-    NOT_IN_ROOM(306, "Kamu tidak sedang berada dalam room");
+    NOT_IN_ROOM(306, "Kamu tidak sedang berada dalam room"),
+    SERVER_ERROR(500, "Terjadi kesalahan di server");
 
     private final int code;
     private final String defaultMessage;

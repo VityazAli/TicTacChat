@@ -281,7 +281,7 @@ class ProtocolTest {
 
     @Test
     void format_rejectsOverlongMessage() {
-        Message m = Message.of(Command.CHAT_ALL, "a".repeat(600));
+        Message m = Message.of(Command.CHAT_ALL, "a".repeat(Protocol.MAX_LINE_LENGTH + 100));
         assertThrows(ProtocolException.class, () -> Protocol.formatToServer(m));
     }
 
@@ -317,5 +317,16 @@ class ProtocolTest {
             assertNotNull(ErrorCode.fromCode(c));
         }
         assertNull(ErrorCode.fromCode(999));
+    }
+
+    @Test
+    void format_lobbyWithFiftyPlayersFitsInOneLine() throws Exception {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 50; i++) {
+            if (i > 0) sb.append(',');
+            sb.append("pemain").append(i).append(":FREE");
+        }
+        Message m = Message.of(Command.PLAYERS, sb.toString());
+        assertEquals(m, Protocol.parseFromServer(Protocol.formatToClient(m)));
     }
 }

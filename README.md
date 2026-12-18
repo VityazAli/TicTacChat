@@ -205,8 +205,6 @@ TicTacChat/
 │       ├── db/
 │       └── integration/
 └── docs/
-    ├── spesifikasi-protokol
-    ├── flowchart/
     └── laporan
 ```
 

@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 public final class Protocol {
 
     public static final int DEFAULT_PORT = 5000;
-    public static final int MAX_LINE_LENGTH = 512;
+    public static final int MAX_LINE_LENGTH = 4096;
 
     /** Client mengirim PING tiap interval ini. */
     public static final int PING_INTERVAL_MS = 5_000;
